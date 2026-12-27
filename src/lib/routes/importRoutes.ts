@@ -3,6 +3,9 @@ import type { Position, RouteDoc } from "../db/collections";
 import { parsePlace } from "./placeNames";
 import { routeSlug } from "./slug";
 
+/** Every route in the City's layer starts or ends in the Cape Town area. */
+export const DEFAULT_AREA = "Cape Town";
+
 const positionSchema = z.tuple([z.number(), z.number()]);
 
 /** The parts of the City's GeoJSON download that the app uses. */
@@ -52,6 +55,7 @@ export function importCityRoutes(data: CityRoutes, importedAt: Date): ImportResu
     const route: RouteDoc = {
       _id: routeSlug(names),
       ...names,
+      area: DEFAULT_AREA,
       lengthKm: Math.round(properties.Shape__Length / 100) / 10,
       path: geometry.coordinates as Position[],
       source: "city-of-cape-town",

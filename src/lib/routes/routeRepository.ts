@@ -1,6 +1,8 @@
 import type { Db, Filter } from "mongodb";
 import { routesCollection, type RouteDoc } from "../db/collections";
+import { DEFAULT_AREA } from "./importRoutes";
 import { fixSpelling } from "./placeNames";
+import { routeSlug, slugify } from "./slug";
 
 export type RouteListItem = Omit<RouteDoc, "path">;
 
@@ -85,4 +87,49 @@ export async function searchRoutes(db: Db, search: RouteSearch): Promise<RouteLi
     .sort({ origin: 1, destination: 1, via: 1 })
     .toArray();
   return matches.sort((a, b) => rank(a, from, to) - rank(b, from, to)).slice(0, MAX_RESULTS);
+}
+
+const MAX_NEW_ROUTES_PER_DAY = 5;
+
+export interface NewRoute {
+  origin: string;
+  destination: string;
+  area: string;
+}
+
+/**
+ * Adds a route typed in by a passenger, or returns the existing one with the same name. Returns
+ * null when the device has reached its daily limit.
+ */
+export async function addCommunityRoute(
+  db: Db,
+  { origin, destination, area }: NewRoute,
+  deviceHash: string,
+  now = new Date(),
+): Promise<string | null> {
+  const routes = routesCollection(db);
+  const names = { origin, destination, via: null };
+  // Two towns can both have a "Town to Mall" route, so the slug includes the area.
+  const inDefaultArea = area.toLowerCase() === DEFAULT_AREA.toLowerCase();
+  const _id = routeSlug(names) + (inDefaultArea ? "" : `-${slugify(area)}`);
+  if (await findRoute(db, _id)) return _id;
+
+  const yesterday = new Date(now.getTime() - 86_400_000);
+  const recent = await routes.countDocuments({
+    createdBy: deviceHash,
+    createdAt: { $gt: yesterday },
+  });
+  if (recent >= MAX_NEW_ROUTES_PER_DAY) return null;
+
+  await routes.insertOne({
+    _id,
+    ...names,
+    area,
+    lengthKm: null,
+    path: [],
+    source: "community",
+    createdAt: now,
+    createdBy: deviceHash,
+  });
+  return _id;
 }

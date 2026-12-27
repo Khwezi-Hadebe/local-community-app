@@ -1,6 +1,7 @@
 /** Cleans the downloaded routes and loads them into MongoDB. Safe to run again. */
 import { readFile } from "node:fs/promises";
 import { closeDb, getDb } from "../src/lib/db/client";
+import { ensureIndexes } from "../src/lib/db/collections";
 import { cityRoutesSchema, importCityRoutes } from "../src/lib/routes/importRoutes";
 import { listPlaces, upsertRoutes } from "../src/lib/routes/routeRepository";
 import { CITY_ROUTES_FILE } from "./paths";
@@ -11,6 +12,7 @@ const { routes, skipped } = importCityRoutes(data, new Date());
 
 try {
   const db = getDb();
+  await ensureIndexes(db);
   await upsertRoutes(db, routes);
   const places = await listPlaces(db);
   console.log(`Read ${data.features.length} features from ${file}`);

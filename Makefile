@@ -9,7 +9,7 @@ help: ## List the available commands
 
 setup: ## Install node packages and create .env from .env.example
 	npm ci
-	@test -f .env || (cp .env.example .env && echo "Created .env")
+	@test -f .env || (sed "s/^DEVICE_HASH_SECRET=$$/&$$(openssl rand -hex 32)/" .env.example > .env && echo "Created .env")
 
 db: ## Start a local MongoDB on port 27017 (keep this terminal open)
 	npm run db

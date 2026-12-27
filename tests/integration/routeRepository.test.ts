@@ -2,12 +2,12 @@ import type { Db } from "mongodb";
 import { beforeAll, describe, expect, it } from "vitest";
 import { routesCollection } from "@/lib/db/collections";
 import { findRoute, listPlaces, searchRoutes } from "@/lib/routes/routeRepository";
-import { loadSampleRoutes, useTestDb } from "./testDb";
+import { loadSampleRoutes, createTestDb } from "./testDb";
 
 let db: Db;
 
 beforeAll(async () => {
-  db = useTestDb();
+  db = await createTestDb();
   await loadSampleRoutes();
 });
 

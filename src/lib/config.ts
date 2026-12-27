@@ -7,6 +7,10 @@ const databaseSchema = z.object({
   MONGODB_DB: z.string().min(1),
 });
 
+const deviceSchema = z.object({
+  DEVICE_HASH_SECRET: z.string().min(32, "needs at least 32 characters"),
+});
+
 /** Validates environment variables and names the bad ones, without printing their values. */
 function parseEnv<T extends z.ZodType>(schema: T): z.infer<T> {
   const result = schema.safeParse(process.env);
@@ -18,4 +22,8 @@ function parseEnv<T extends z.ZodType>(schema: T): z.infer<T> {
 export function getDatabaseConfig() {
   const env = parseEnv(databaseSchema);
   return { uri: env.MONGODB_URI, name: env.MONGODB_DB };
+}
+
+export function getDeviceHashSecret(): string {
+  return parseEnv(deviceSchema).DEVICE_HASH_SECRET;
 }

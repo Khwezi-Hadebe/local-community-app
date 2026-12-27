@@ -11,8 +11,25 @@ Minibus taxis carry most of South Africa's public transport passengers, but fare
 - Next.js app with every page in isiZulu (`/zu`) and English (`/en`)
 - The City of Cape Town's public taxi route layer, cleaned and loaded into MongoDB: 1,466 raw features become 1,087 unique routes between 374 places
 - Route search that works in both directions and forgives common spelling variants
+- An API for sharing fares anonymously, with a daily limit per phone and a way to delete your own reports
+- The typical fare: a median of the newest reports, one per passenger
 
-Next: fare reports and the logic for a typical fare, then the full interface.
+Next: the full interface.
+
+## How the typical fare works
+
+`src/lib/fares/fareSummary.ts` takes reports from the last 180 days, keeps each passenger's newest one, and uses the 10 newest of those. The typical fare is their median, rounded to 50 cents, so one mistyped R170 does not move a R17 fare. The range shown is the middle half of the reports. Confidence is low below 3 passengers, medium from 3 and high from 6.
+
+## API
+
+| Endpoint              | What it does                                       |
+| --------------------- | -------------------------------------------------- |
+| `POST /api/reports`   | Share a fare on a route                            |
+| `POST /api/routes`    | Add a missing route together with its first fare   |
+| `DELETE /api/my-data` | Delete the fares this phone shared, and its cookie |
+| `GET /api/health`     | Check that the app can reach its database          |
+
+Errors come back as a code (`duplicate`, `daily_limit`, ...) that the interface translates.
 
 ## Data
 
