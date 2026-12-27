@@ -19,6 +19,8 @@
     "data:download": "tsx scripts/download-routes.ts",
     "data:load": "tsx --env-file-if-exists=.env scripts/load-routes.ts",
     "data:demo": "tsx --env-file-if-exists=.env scripts/seed-demo.ts",
+    "stats": "tsx --env-file-if-exists=.env scripts/usage-stats.ts",
+    "route:remove": "tsx --env-file-if-exists=.env scripts/remove-route.ts",
     "test": "vitest run",
     "test:e2e": "next build && playwright test"
   },

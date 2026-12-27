@@ -147,3 +147,11 @@ export async function listRecentlyReported(db: Db, limit: number): Promise<Route
     ])
     .toArray();
 }
+
+/** Removes a community route with its reports. Returns false if there is no such route. */
+export async function removeCommunityRoute(db: Db, slug: string): Promise<boolean> {
+  const { deletedCount } = await routesCollection(db).deleteOne({ _id: slug, source: "community" });
+  if (deletedCount === 0) return false;
+  await fareReportsCollection(db).deleteMany({ routeId: slug });
+  return true;
+}
