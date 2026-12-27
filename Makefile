@@ -2,7 +2,7 @@
 SHELL := /bin/bash
 
 .DEFAULT_GOAL := help
-.PHONY: help setup db download load run build test lint typecheck format check
+.PHONY: help setup db download load demo run run-demo build test test-e2e lint typecheck format check
 
 help: ## List the available commands
 	@grep -hE '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-12s %s\n", $$1, $$2}'
@@ -20,14 +20,23 @@ download: ## Download the City of Cape Town taxi routes into data/raw
 load: ## Clean the routes and load them into MongoDB
 	npm run data:load
 
+demo: ## Create a separate demo database with made-up fares
+	npm run data:demo
+
 run: ## Run the app on http://localhost:3000
 	npm run dev
+
+run-demo: demo ## Run the app on the demo database
+	MONGODB_DB=local_community_app_demo npm run dev
 
 build: ## Production build
 	npm run build
 
 test: ## Unit and integration tests
 	npm test
+
+test-e2e: ## Browser tests on a phone-sized Chrome (needs Google Chrome)
+	npm run test:e2e
 
 lint: ## ESLint
 	npm run lint

@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Db } from "mongodb";
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -8,19 +9,27 @@ import { POST as postRoute } from "@/app/api/routes/route";
 import { fareReportsCollection, routesCollection } from "@/lib/db/collections";
 import { addDays, todayInSouthAfrica } from "@/lib/dates";
 import { getFareSummaries } from "@/lib/fares/fareRepository";
+import { listRecentlyReported } from "@/lib/routes/routeRepository";
 import { createTestDb, loadSampleRoutes } from "./testDb";
 
 const ROUTE_ID = "bellville-to-khayelitsha";
 const today = todayInSouthAfrica();
-const validReport = { routeId: ROUTE_ID, fareCents: 1700, travelledOn: today, locale: "zu" };
-const validRoute = {
+const validReport = () => ({
+  reportId: randomUUID(),
+  routeId: ROUTE_ID,
+  fareCents: 1700,
+  travelledOn: today,
+  locale: "zu",
+});
+const validRoute = () => ({
+  reportId: randomUUID(),
   origin: "Umlazi",
   destination: "Durban Station",
   area: "Durban",
   fareCents: 2000,
   travelledOn: today,
   locale: "zu",
-};
+});
 
 let db: Db;
 
@@ -41,7 +50,7 @@ const cookieFrom = (response: Response) => response.headers.get("set-cookie")?.s
 
 describe("POST /api/reports", () => {
   it("saves a fare and stores a hash instead of the device id", async () => {
-    const response = await postReport(request("POST", validReport));
+    const response = await postReport(request("POST", validReport()));
     expect(response.status).toBe(201);
     expect(response.headers.get("set-cookie")).toContain("HttpOnly");
 
@@ -51,21 +60,39 @@ describe("POST /api/reports", () => {
   });
 
   it("accepts one report per phone, route and day", async () => {
-    const cookie = cookieFrom(await postReport(request("POST", validReport)));
-    const again = await postReport(request("POST", { ...validReport, fareCents: 9000 }, cookie));
+    const cookie = cookieFrom(await postReport(request("POST", validReport())));
+    const again = await postReport(request("POST", { ...validReport(), fareCents: 9000 }, cookie));
     expect(again.status).toBe(409);
 
-    const yesterday = { ...validReport, travelledOn: addDays(today, -1) };
+    const yesterday = { ...validReport(), travelledOn: addDays(today, -1) };
     expect((await postReport(request("POST", yesterday, cookie))).status).toBe(201);
   });
 
+  it("counts a report once when a phone sends it again without its cookie", async () => {
+    const report = validReport();
+    await postReport(request("POST", report));
+    const retry = await postReport(request("POST", report));
+    expect(retry.status).toBe(201);
+    expect(await fareReportsCollection(db).countDocuments()).toBe(1);
+
+    // The report now belongs to the cookie the phone did receive, so it can still delete it.
+    await deleteMyData(request("DELETE", undefined, cookieFrom(retry)));
+    expect(await fareReportsCollection(db).countDocuments()).toBe(0);
+  });
+
+  it("puts the route on the recently reported list", async () => {
+    expect(await listRecentlyReported(db, 6)).toEqual([]);
+    await postReport(request("POST", validReport()));
+    expect(await listRecentlyReported(db, 6)).toMatchObject([{ _id: ROUTE_ID }]);
+  });
+
   it("stops a phone after 20 reports in a day", async () => {
-    const cookie = cookieFrom(await postReport(request("POST", validReport)));
+    const cookie = cookieFrom(await postReport(request("POST", validReport())));
     for (let day = 1; day < 20; day += 1) {
-      const report = { ...validReport, travelledOn: addDays(today, -day) };
+      const report = { ...validReport(), travelledOn: addDays(today, -day) };
       expect((await postReport(request("POST", report, cookie))).status).toBe(201);
     }
-    const oneMore = { ...validReport, travelledOn: addDays(today, -20) };
+    const oneMore = { ...validReport(), travelledOn: addDays(today, -20) };
     expect((await postReport(request("POST", oneMore, cookie))).status).toBe(429);
   });
 
@@ -77,20 +104,20 @@ describe("POST /api/reports", () => {
     ["an unknown language", { locale: "fr" }],
     ["a query object as route id", { routeId: { $ne: null } }],
   ])("rejects %s", async (_name, change) => {
-    const response = await postReport(request("POST", { ...validReport, ...change }));
+    const response = await postReport(request("POST", { ...validReport(), ...change }));
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({ error: "invalid_request" });
   });
 
   it("answers 404 for an unknown route", async () => {
-    const response = await postReport(request("POST", { ...validReport, routeId: "nowhere" }));
+    const response = await postReport(request("POST", { ...validReport(), routeId: "nowhere" }));
     expect(response.status).toBe(404);
   });
 });
 
 describe("POST /api/routes", () => {
   it("adds a community route with its first fare", async () => {
-    const response = await postRoute(request("POST", validRoute));
+    const response = await postRoute(request("POST", validRoute()));
     expect(response.status).toBe(201);
     const { routeId } = await response.json();
     expect(routeId).toBe("umlazi-to-durban-station-durban");
@@ -101,7 +128,7 @@ describe("POST /api/routes", () => {
 
   it("adds the fare to the existing route when it is already listed", async () => {
     const known = {
-      ...validRoute,
+      ...validRoute(),
       origin: "Bellville",
       destination: "Khayelitsha",
       area: "cape town",
@@ -117,14 +144,14 @@ describe("POST /api/routes", () => {
     ["markup in a name", { origin: "<b>Umlazi</b>" }],
     ["the same start and end", { destination: "umlazi" }],
   ])("rejects %s", async (_name, change) => {
-    expect((await postRoute(request("POST", { ...validRoute, ...change }))).status).toBe(400);
+    expect((await postRoute(request("POST", { ...validRoute(), ...change }))).status).toBe(400);
   });
 
   it("stops a phone after five new routes in a day", async () => {
-    const cookie = cookieFrom(await postRoute(request("POST", validRoute)));
+    const cookie = cookieFrom(await postRoute(request("POST", validRoute())));
     const statuses = [];
     for (const origin of ["Kwamashu", "Ntuzuma", "Inanda", "Chatsworth", "Phoenix"]) {
-      statuses.push((await postRoute(request("POST", { ...validRoute, origin }, cookie))).status);
+      statuses.push((await postRoute(request("POST", { ...validRoute(), origin }, cookie))).status);
     }
     expect(statuses).toEqual([201, 201, 201, 201, 429]);
   });
@@ -132,8 +159,8 @@ describe("POST /api/routes", () => {
 
 describe("DELETE /api/my-data", () => {
   it("removes this phone's reports and leaves everyone else's", async () => {
-    const cookie = cookieFrom(await postRoute(request("POST", validRoute)));
-    await postReport(request("POST", validReport));
+    const cookie = cookieFrom(await postRoute(request("POST", validRoute())));
+    await postReport(request("POST", validReport()));
 
     const response = await deleteMyData(request("DELETE", undefined, cookie));
     expect(await response.json()).toEqual({ deletedReports: 1 });

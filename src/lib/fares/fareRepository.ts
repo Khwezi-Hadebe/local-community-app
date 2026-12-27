@@ -9,10 +9,15 @@ const DUPLICATE_KEY = 11000;
 
 export type AddReportResult = "created" | "duplicate" | "daily_limit";
 
-/** Saves a report. The unique index allows one per device, route and travel date. */
+/**
+ * Saves a report. The unique index allows one per device, route and travel date.
+ *
+ * A phone that lost its connection before the answer arrived sends the report again with the same
+ * id. That replaces the first copy, so the passenger is not counted twice.
+ */
 export async function addFareReport(
   db: Db,
-  report: FareReportInput,
+  { reportId, ...report }: FareReportInput,
   deviceHash: string,
   now = new Date(),
 ): Promise<AddReportResult> {
@@ -22,7 +27,8 @@ export async function addFareReport(
   if (recent >= MAX_REPORTS_PER_DAY) return "daily_limit";
 
   try {
-    await reports.insertOne({ ...report, deviceHash, createdAt: now });
+    const saved = { ...report, deviceHash, createdAt: now };
+    await reports.replaceOne({ _id: reportId }, saved, { upsert: true });
     return "created";
   } catch (error) {
     if (error instanceof MongoServerError && error.code === DUPLICATE_KEY) return "duplicate";

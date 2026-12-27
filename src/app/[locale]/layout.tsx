@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Suspense, type ReactNode } from "react";
+import { DemoBanner } from "@/components/DemoBanner";
+import { OfflineSupport } from "@/components/OfflineSupport";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { routing } from "@/i18n/routing";
@@ -42,8 +44,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           <Suspense>
             <SiteHeader />
           </Suspense>
+          <DemoBanner />
           <main id="content">{children}</main>
           <SiteFooter />
+          <OfflineSupport />
         </NextIntlClientProvider>
       </body>
     </html>

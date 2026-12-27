@@ -1,5 +1,5 @@
 import type { Db, Filter } from "mongodb";
-import { routesCollection, type RouteDoc } from "../db/collections";
+import { fareReportsCollection, routesCollection, type RouteDoc } from "../db/collections";
 import { DEFAULT_AREA } from "./importRoutes";
 import { fixSpelling } from "./placeNames";
 import { routeSlug, slugify } from "./slug";
@@ -11,7 +11,7 @@ export interface RouteSearch {
   to: string;
 }
 
-const MAX_RESULTS = 40;
+export const MAX_RESULTS = 40;
 
 /** Adds or updates routes by slug, so loading twice is safe and fare reports stay linked. */
 export async function upsertRoutes(db: Db, routes: RouteDoc[]): Promise<void> {
@@ -132,4 +132,18 @@ export async function addCommunityRoute(
     createdBy: deviceHash,
   });
   return _id;
+}
+
+/** Routes with the latest reports first, for the home page. */
+export async function listRecentlyReported(db: Db, limit: number): Promise<RouteListItem[]> {
+  return fareReportsCollection(db)
+    .aggregate<RouteListItem>([
+      { $group: { _id: "$routeId", latest: { $max: "$createdAt" } } },
+      { $sort: { latest: -1 } },
+      { $limit: limit },
+      { $lookup: { from: "routes", localField: "_id", foreignField: "_id", as: "route" } },
+      { $replaceWith: { $first: "$route" } },
+      { $project: { path: 0 } },
+    ])
+    .toArray();
 }

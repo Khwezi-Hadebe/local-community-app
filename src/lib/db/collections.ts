@@ -21,6 +21,8 @@ export interface RouteDoc {
 
 /** What one passenger paid on one day. Holds no name, phone number or location. */
 export interface FareReportDoc {
+  /** Made by the phone, so sending the same report twice stores it once. */
+  _id: string;
   routeId: string;
   fareCents: number;
   /** YYYY-MM-DD */

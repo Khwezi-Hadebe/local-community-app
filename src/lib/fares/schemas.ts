@@ -2,10 +2,7 @@ import { z } from "zod";
 import { routing } from "@/i18n/routing";
 import { addDays, todayInSouthAfrica } from "../dates";
 import { MAX_REPORT_AGE_DAYS } from "./fareSummary";
-
-/** R5 to R1,500 covers local trips and the long-distance routes in the City's data. */
-export const MIN_FARE_CENTS = 500;
-export const MAX_FARE_CENTS = 150_000;
+import { MAX_FARE_CENTS, MIN_FARE_CENTS } from "./limits";
 
 const travelledOn = z.iso.date().refine((date) => {
   const today = todayInSouthAfrica();
@@ -13,6 +10,7 @@ const travelledOn = z.iso.date().refine((date) => {
 }, "must be a recent date and not in the future");
 
 const fareFields = {
+  reportId: z.uuid(),
   fareCents: z.int().min(MIN_FARE_CENTS).max(MAX_FARE_CENTS),
   travelledOn,
   locale: z.enum(routing.locales),

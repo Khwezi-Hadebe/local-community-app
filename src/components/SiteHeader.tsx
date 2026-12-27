@@ -14,6 +14,12 @@ export function SiteHeader() {
         <Link href="/" className={styles.brand} aria-label={t("home")}>
           Malini<span className={styles.mark}>?</span>
         </Link>
+        <Link href="/add" className={styles.link}>
+          {t("add")}
+        </Link>
+        <Link href="/about" className={styles.link}>
+          {t("about")}
+        </Link>
         <LanguageSwitcher />
       </nav>
     </header>

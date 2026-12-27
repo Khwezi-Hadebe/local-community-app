@@ -1,0 +1,21 @@
+.form {
+  margin-top: 0.75rem;
+  padding: 1.25rem;
+  display: grid;
+  gap: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-dark-glass);
+  border: 1px solid var(--color-border-dark-glass);
+  backdrop-filter: blur(18px);
+}
+
+.form label {
+  color: var(--color-on-secondary);
+}
+
+@media (min-width: 720px) {
+  .form {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+}

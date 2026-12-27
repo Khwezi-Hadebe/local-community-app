@@ -46,3 +46,19 @@
 .skip:focus {
   top: 0.5rem;
 }
+
+.link {
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* On phones these links are in the footer. */
+@media (max-width: 719px) {
+  .link {
+    display: none;
+  }
+}

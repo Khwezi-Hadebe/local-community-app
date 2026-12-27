@@ -19,9 +19,16 @@ function parseEnv<T extends z.ZodType>(schema: T): z.infer<T> {
   throw new Error(`Invalid configuration, check .env. ${problems.join("; ")}`);
 }
 
+/** A database with this ending holds made-up fares, and the app says so on every page. */
+export const DEMO_SUFFIX = "_demo";
+
 export function getDatabaseConfig() {
   const env = parseEnv(databaseSchema);
   return { uri: env.MONGODB_URI, name: env.MONGODB_DB };
+}
+
+export function isDemoDatabase(): boolean {
+  return getDatabaseConfig().name.endsWith(DEMO_SUFFIX);
 }
 
 export function getDeviceHashSecret(): string {

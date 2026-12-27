@@ -1,26 +1,124 @@
 {
   "Meta": {
-    "title": "Malini? Taxi fares, shared by passengers",
+    "title": "Malini? Taxi fares, reported by passengers",
     "description": "Look up what passengers pay on minibus taxi routes, and share the fare you paid."
   },
   "Nav": {
     "main": "Main menu",
     "home": "Malini? Home",
+    "add": "Add a route",
+    "about": "About and privacy",
     "language": "Language",
     "skip": "Skip to content"
   },
   "Home": {
     "heading": "How much is the taxi?",
-    "intro": "Check what other passengers paid before you leave home, then share what you paid."
+    "intro": "Check what other passengers paid before you leave home, then tell us what you paid."
+  },
+  "Search": {
+    "from": "Where from?",
+    "fromExample": "e.g. Khayelitsha",
+    "to": "Where to?",
+    "toExample": "e.g. Cape Town",
+    "submit": "Check the fare",
+    "results": "{count, plural, one {# route found} other {# routes found}}",
+    "tooMany": "Showing the first {count} routes. Fill in both places to see fewer.",
+    "emptyTitle": "No routes found",
+    "emptyText": "Try a shorter name, or only one place. If your route is missing, you can add it.",
+    "loading": "Looking for routes"
+  },
+  "Recent": {
+    "heading": "Recently reported",
+    "empty": "No fares have been reported yet. Search for your route and be the first."
+  },
+  "Route": {
+    "title": "{origin} to {destination}",
+    "via": "Via {via}",
+    "distance": "{km} km",
+    "community": "Added by a passenger",
+    "noFare": "No fares yet",
+    "typicalFare": "Typical fare",
+    "range": "About half of passengers paid between {low} and {high}.",
+    "sameFare": "Most passengers paid {fare}.",
+    "passengers": "{count, plural, one {Reported by # passenger} other {Reported by # passengers}}",
+    "lastTrip": "Latest trip: {date}",
+    "confidenceLow": "Few reports, use as a guide",
+    "confidenceMedium": "Some reports",
+    "confidenceHigh": "Well reported",
+    "noFareText": "Nobody has reported a fare on this route in the last six months. Yours would be the first.",
+    "map": "Shape of the route from {origin} to {destination}",
+    "wayBack": "See routes going back",
+    "whatsapp": "Send on WhatsApp",
+    "whatsappWithFare": "Taxi from {origin} to {destination}: passengers usually pay {fare}.",
+    "whatsappNoFare": "Do you know the taxi fare from {origin} to {destination}?"
+  },
+  "Report": {
+    "heading": "Tell us what you paid",
+    "fare": "Fare for one person, in rand",
+    "fareExample": "e.g. 17 or 17.50",
+    "date": "Date of your trip",
+    "submit": "Send report",
+    "sending": "Sending",
+    "sent": "Thank you! Your report was added.",
+    "saved": "You are offline. Your report is saved on this phone and will be sent when you are back online.",
+    "synced": "You are back online. Your saved report was sent."
+  },
+  "AddRoute": {
+    "heading": "Add a missing route",
+    "intro": "Can't find your route? Add it with the fare you paid. It works for any town in South Africa.",
+    "origin": "Where does the taxi leave from?",
+    "originExample": "e.g. Umlazi",
+    "destination": "Where does it go?",
+    "destinationExample": "e.g. Durban Station",
+    "area": "Town or city",
+    "areaExample": "e.g. Durban",
+    "submit": "Add route"
+  },
+  "About": {
+    "heading": "About Malini?",
+    "intro": "Malini? shows what passengers say they paid. It is not run by a taxi association or a municipality.",
+    "fareHeading": "How we work out the typical fare",
+    "fareText": "We take the newest reports from the last six months, count each phone once, and use the middle value. One wrong amount does not change it much.",
+    "privacyHeading": "Your privacy",
+    "privacyText": "We do not ask for your name, phone number or location. When you send a report, your phone gets a random number in a cookie so we can stop repeated reports. We store a scrambled version of it with the route, fare, trip date, language and time of your report.",
+    "deleteText": "You can delete the reports sent from this phone at any time.",
+    "deleteButton": "Delete my reports",
+    "deleting": "Deleting",
+    "deleted": "{count, plural, =0 {There were no reports from this phone.} one {# report was deleted.} other {# reports were deleted.}}",
+    "dataHeading": "Where the routes come from",
+    "dataText": "Cape Town routes come from the City of Cape Town's open data portal and may be out of date. Other routes were added by passengers.",
+    "dataLink": "See the City's taxi route data"
   },
   "HowItWorks": {
     "heading": "How it works",
     "searchTitle": "Find your route",
     "searchText": "Type where you get on and where you are going.",
-    "compareTitle": "See the usual fare",
+    "compareTitle": "See the typical fare",
     "compareText": "We show the middle value of recent fares, so one wrong number does not mislead you.",
-    "shareTitle": "Share what you paid",
+    "shareTitle": "Tell us what you paid",
     "shareText": "It takes a few seconds. No name, phone number or sign-up."
+  },
+  "Errors": {
+    "invalid_fare": "Enter a fare between {min} and {max}, for example 17 or 17.50.",
+    "invalid_request": "Please check what you filled in. Place names can only have letters, numbers and simple punctuation.",
+    "duplicate": "You have already reported this route for that day.",
+    "daily_limit": "You have reached today's limit. Please try again tomorrow.",
+    "route_not_found": "We could not find this route.",
+    "server_error": "Something went wrong on our side. Please try again.",
+    "offline": "You are offline. Please try again when you are connected.",
+    "pageHeading": "Something went wrong",
+    "pageText": "We could not load this page. Please try again.",
+    "retry": "Try again",
+    "notFoundHeading": "We could not find that page",
+    "notFoundText": "The link may be old, or the route may have been removed.",
+    "goHome": "Search for a route"
+  },
+  "Offline": {
+    "heading": "You are offline",
+    "text": "This page is not saved on your phone. Routes you have opened before still work."
+  },
+  "Demo": {
+    "banner": "Demo version: the fares shown here are made up."
   },
   "Footer": {
     "disclaimer": "Fares come from passengers, not from taxi associations. Always confirm at the rank."

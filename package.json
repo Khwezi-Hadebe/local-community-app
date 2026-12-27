@@ -15,10 +15,12 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
     "db": "tsx scripts/local-db.ts",
     "data:download": "tsx scripts/download-routes.ts",
-    "data:load": "tsx --env-file-if-exists=.env scripts/load-routes.ts"
+    "data:load": "tsx --env-file-if-exists=.env scripts/load-routes.ts",
+    "data:demo": "tsx --env-file-if-exists=.env scripts/seed-demo.ts",
+    "test": "vitest run",
+    "test:e2e": "next build && playwright test"
   },
   "dependencies": {
     "mongodb": "7.10.1",
@@ -29,6 +31,8 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

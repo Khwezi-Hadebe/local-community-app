@@ -1,0 +1,87 @@
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.125rem 1.25rem;
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-hover);
+}
+
+.places {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+/* Two stops joined by a line, like a route diagram. */
+.origin,
+.destination {
+  position: relative;
+  padding-left: 1.375rem;
+  color: var(--color-text-strong);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.origin::before,
+.destination::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.375rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 3px solid var(--color-secondary);
+}
+
+.destination::before {
+  background: var(--color-accent);
+}
+
+.origin::after {
+  content: "";
+  position: absolute;
+  left: 0.3125rem;
+  top: 1.25rem;
+  bottom: -0.5rem;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.fare {
+  flex-shrink: 0;
+  max-width: 7.5rem;
+  display: grid;
+  color: var(--color-text-strong);
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+}
+
+.noFare {
+  flex-shrink: 0;
+  max-width: 6rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: right;
+}

@@ -1,17 +1,93 @@
 {
   "Meta": {
-    "title": "Malini? Imali yetekisi, yabiwa ngabagibeli",
-    "description": "Bheka ukuthi abagibeli bakhokha malini etekisini, bese wabelana ngemali oyikhokhile."
+    "title": "Malini? Izimali zamatekisi ezibikwe ngabagibeli",
+    "description": "Bheka ukuthi abagibeli bakhokha malini etekisini, bese usitshela ukuthi wena ukhokhe malini."
   },
   "Nav": {
     "main": "Imenyu enkulu",
-    "home": "Malini? Ikhaya",
+    "home": "Malini? Ikhasi lokuqala",
+    "add": "Engeza umzila",
+    "about": "Mayelana nathi nobumfihlo",
     "language": "Ulimi",
     "skip": "Yeqela kokuqukethwe"
   },
   "Home": {
     "heading": "Yimalini itekisi?",
-    "intro": "Bheka ukuthi abanye abagibeli bakhokhe malini ngaphambi kokuphuma ekhaya, bese wabelana ngemali oyikhokhile."
+    "intro": "Bheka ukuthi abanye abagibeli bakhokhe malini ngaphambi kokuphuma ekhaya, bese usitshela ukuthi wena ukhokhe malini."
+  },
+  "Search": {
+    "from": "Usuka kuphi?",
+    "fromExample": "isb. Khayelitsha",
+    "to": "Uya kuphi?",
+    "toExample": "isb. Cape Town",
+    "submit": "Bheka imali",
+    "results": "{count, plural, =0 {Ayikho imizila etholakele} =1 {Kutholakale umzila owodwa} one {Kutholakale umzila o-#} other {Kutholakale imizila engu-#}}",
+    "tooMany": "Sikhombisa imizila yokuqala engu-{count}. Gcwalisa zombili izindawo ukuze ubone embalwa.",
+    "emptyTitle": "Ayikho imizila etholakele",
+    "emptyText": "Zama igama elifushane, noma indawo eyodwa kuphela. Uma umzila wakho ungekho, ungawengeza.",
+    "loading": "Sifuna imizila"
+  },
+  "Recent": {
+    "heading": "Okubikwe kamuva",
+    "empty": "Akukabikwa mali okwamanje. Sesha umzila wakho ube ngowokuqala ukubika."
+  },
+  "Route": {
+    "title": "{origin} ukuya {destination}",
+    "via": "Idlula: {via}",
+    "distance": "{km} km",
+    "community": "Wengezwe umgibeli",
+    "noFare": "Akukabikwa mali",
+    "typicalFare": "Imali evamile",
+    "range": "Cishe ingxenye yabagibeli ikhokhe phakathi kuka-{low} no-{high}.",
+    "sameFare": "Abagibeli abaningi bakhokhe u-{fare}.",
+    "passengers": "{count, plural, =1 {Kubike umgibeli oyedwa} one {Kubike umgibeli o-#} other {Kubike abagibeli abangu-#}}",
+    "lastTrip": "Uhambo lwakamuva: {date}",
+    "confidenceLow": "Imibiko embalwa, kusebenzise njengesiqondiso",
+    "confidenceMedium": "Kunemibiko ethile",
+    "confidenceHigh": "Kubikwe ngabaningi",
+    "noFareText": "Akekho obike imali kulo mzila ezinyangeni eziyisithupha ezedlule. Owakho umbiko ungaba ngowokuqala.",
+    "map": "Umumo womzila osuka e-{origin} uya e-{destination}",
+    "wayBack": "Bona imizila yokubuya",
+    "whatsapp": "Thumela ku-WhatsApp",
+    "whatsappWithFare": "Itekisi esuka e-{origin} iya e-{destination}: abagibeli bavame ukukhokha u-{fare}.",
+    "whatsappNoFare": "Uyazi ukuthi yimalini itekisi esuka e-{origin} iya e-{destination}?"
+  },
+  "Report": {
+    "heading": "Sitshele ukuthi ukhokhe malini",
+    "fare": "Imali yomuntu oyedwa, ngamarandi",
+    "fareExample": "isb. 17 noma 17.50",
+    "date": "Usuku lohambo lwakho",
+    "submit": "Thumela umbiko",
+    "sending": "Siyathumela",
+    "sent": "Siyabonga! Umbiko wakho ungeziwe.",
+    "saved": "Awuxhumekile ku-inthanethi. Umbiko wakho ugcinwe kule foni futhi uzothunyelwa uma usuxhumekile.",
+    "synced": "Usuxhumekile futhi. Umbiko wakho obugciniwe usuthunyelwe."
+  },
+  "AddRoute": {
+    "heading": "Engeza umzila ongekho",
+    "intro": "Awuwutholi umzila wakho? Wengeze kanye nemali oyikhokhile. Kusebenza kunoma yiliphi idolobha laseNingizimu Afrika.",
+    "origin": "Itekisi isuka kuphi?",
+    "originExample": "isb. Umlazi",
+    "destination": "Iya kuphi?",
+    "destinationExample": "isb. Durban Station",
+    "area": "Idolobha",
+    "areaExample": "isb. Durban",
+    "submit": "Engeza umzila"
+  },
+  "About": {
+    "heading": "Mayelana ne-Malini?",
+    "intro": "I-Malini? ikhombisa imali abagibeli abathi bayikhokhile. Ayiphethwe inhlangano yamatekisi noma umasipala.",
+    "fareHeading": "Siyithola kanjani imali evamile",
+    "fareText": "Sithatha imibiko emisha yezinyanga eziyisithupha ezedlule, sibale ifoni ngayinye kanye, bese sisebenzisa inani eliphakathi. Inani elilodwa elingalungile aliyishintshi kakhulu.",
+    "privacyHeading": "Ubumfihlo bakho",
+    "privacyText": "Asikuceli igama, inombolo yocingo noma indawo okuyo. Uma uthumela umbiko, ifoni yakho ithola inombolo engahleliwe kukhukhi ukuze sivimbe imibiko ephindaphindiwe. Sigcina inguqulo efihliwe yayo kanye nomzila, imali, usuku lohambo, ulimi nesikhathi sombiko wakho.",
+    "deleteText": "Ungayisusa noma nini imibiko ethunyelwe ngale foni.",
+    "deleteButton": "Susa imibiko yami",
+    "deleting": "Siyasusa",
+    "deleted": "{count, plural, =0 {Ibingekho imibiko evela kule foni.} =1 {Kususwe umbiko owodwa.} one {Kususwe umbiko o-#.} other {Kususwe imibiko engu-#.}}",
+    "dataHeading": "Imizila ivela kuphi",
+    "dataText": "Imizila yaseKapa ivela kudatha evulekile yeDolobha laseKapa futhi kungenzeka ukuthi isiphelelwe yisikhathi. Eminye imizila yengezwe abagibeli.",
+    "dataLink": "Bona idatha yeDolobha yemizila yamatekisi"
   },
   "HowItWorks": {
     "heading": "Isebenza kanjani",
@@ -19,8 +95,30 @@
     "searchText": "Bhala lapho ugibela khona nalapho uya khona.",
     "compareTitle": "Bona imali evamile",
     "compareText": "Sikhombisa inani eliphakathi lezimali zakamuva, ukuze inombolo eyodwa engalungile ingakudukisi.",
-    "shareTitle": "Yabelana ngemali oyikhokhile",
+    "shareTitle": "Sitshele ukuthi ukhokhe malini",
     "shareText": "Kuthatha imizuzwana embalwa. Asidingi gama, nombolo yocingo noma ukubhalisa."
+  },
+  "Errors": {
+    "invalid_fare": "Faka imali ephakathi kuka-{min} no-{max}, isibonelo 17 noma 17.50.",
+    "invalid_request": "Sicela uhlole okugcwalisile. Amagama ezindawo angaba nezinhlamvu, izinombolo nezimpawu ezilula kuphela.",
+    "duplicate": "Usuvele ubikile ngalo mzila ngalolo suku.",
+    "daily_limit": "Usufinyelele umkhawulo wanamuhla. Sicela uzame futhi kusasa.",
+    "route_not_found": "Asiwutholanga lo mzila.",
+    "server_error": "Kukhona okungahambanga kahle ngakithi. Sicela uzame futhi.",
+    "offline": "Awuxhumekile ku-inthanethi. Sicela uzame futhi uma usuxhumekile.",
+    "pageHeading": "Kukhona okungahambanga kahle",
+    "pageText": "Asikwazanga ukuvula leli khasi. Sicela uzame futhi.",
+    "retry": "Zama futhi",
+    "notFoundHeading": "Asilitholanga lelo khasi",
+    "notFoundText": "Kungenzeka ukuthi isixhumanisi sidala, noma umzila ususiwe.",
+    "goHome": "Sesha umzila"
+  },
+  "Offline": {
+    "heading": "Awuxhumekile ku-inthanethi",
+    "text": "Leli khasi aligcinwanga efonini yakho. Imizila oke wayivula ngaphambilini isasebenza."
+  },
+  "Demo": {
+    "banner": "Uhlobo lokubonisa: izimali ezikhonjiswe lapha ziqanjiwe."
   },
   "Footer": {
     "disclaimer": "Lezi zimali zivela kubagibeli, azivela ezinhlanganweni zamatekisi. Qinisekisa njalo erenki."

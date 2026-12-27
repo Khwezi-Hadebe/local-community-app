@@ -1,0 +1,63 @@
+.map {
+  margin: 0;
+  padding: 0.75rem 1.25rem 1.25rem;
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.casing,
+.line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.casing {
+  stroke: var(--color-accent-soft);
+  stroke-width: 14;
+}
+
+.line {
+  stroke: var(--color-secondary);
+  stroke-width: 4;
+}
+
+.start,
+.end {
+  stroke: var(--color-secondary);
+  stroke-width: 4;
+}
+
+.start {
+  fill: var(--color-surface);
+}
+
+.end {
+  fill: var(--color-accent);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.startLabel::before,
+.endLabel::before {
+  content: "";
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.5rem;
+  border: 2px solid var(--color-secondary);
+  border-radius: 50%;
+}
+
+.endLabel::before {
+  background: var(--color-accent);
+}

@@ -24,6 +24,8 @@ export const theme = {
   background: palette.ice50,
   surfaceTint: palette.ice100,
   surfaceGlass: "rgba(255, 255, 255, 0.72)",
+  surfaceDarkGlass: "rgba(201, 226, 239, 0.14)",
+  borderDarkGlass: "rgba(201, 226, 239, 0.32)",
   surface: palette.white,
   border: palette.ice200,
   textStrong: palette.ocean900,

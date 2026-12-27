@@ -13,8 +13,10 @@ Minibus taxis carry most of South Africa's public transport passengers, but fare
 - Route search that works in both directions and forgives common spelling variants
 - An API for sharing fares anonymously, with a daily limit per phone and a way to delete your own reports
 - The typical fare: a median of the newest reports, one per passenger
+- Search, route, add-a-route and privacy pages, in both languages
+- Works offline: visited pages are saved, and reports made offline are sent later
 
-Next: the full interface.
+Next: usage statistics, a deployment guide and a user testing plan.
 
 ## How the typical fare works
 
@@ -48,10 +50,12 @@ make download
 make load
 make run        # http://localhost:3000
 make check      # type check, lint, tests, formatting
+make test-e2e   # browser tests, needs Google Chrome
+make run-demo   # the app on a separate database of made-up fares, with a banner saying so
 ```
 
 The database is called `local_community_app`. The integration tests start their own temporary MongoDB.
 
 ## Tech stack
 
-TypeScript, Next.js (App Router), next-intl, MongoDB, zod, Vitest, ESLint and Prettier.
+TypeScript, Next.js (App Router), next-intl, MongoDB, zod, Vitest, Playwright, ESLint and Prettier.
