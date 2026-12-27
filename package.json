@@ -15,13 +15,18 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db": "tsx scripts/local-db.ts",
+    "data:download": "tsx scripts/download-routes.ts",
+    "data:load": "tsx --env-file-if-exists=.env scripts/load-routes.ts"
   },
   "dependencies": {
+    "mongodb": "7.10.1",
     "next": "16.5.3",
     "next-intl": "4.17.5",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
@@ -29,9 +34,15 @@
     "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
+    "mongodb-memory-server": "12.1.0",
     "prettier": "3.10.3",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "downloadDir": "node_modules/.cache/mongodb-binaries"
+    }
   }
 }

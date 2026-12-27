@@ -2,13 +2,23 @@
 SHELL := /bin/bash
 
 .DEFAULT_GOAL := help
-.PHONY: help setup run build test lint typecheck format check
+.PHONY: help setup db download load run build test lint typecheck format check
 
 help: ## List the available commands
 	@grep -hE '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-12s %s\n", $$1, $$2}'
 
-setup: ## Install node packages
+setup: ## Install node packages and create .env from .env.example
 	npm ci
+	@test -f .env || (cp .env.example .env && echo "Created .env")
+
+db: ## Start a local MongoDB on port 27017 (keep this terminal open)
+	npm run db
+
+download: ## Download the City of Cape Town taxi routes into data/raw
+	npm run data:download
+
+load: ## Clean the routes and load them into MongoDB
+	npm run data:load
 
 run: ## Run the app on http://localhost:3000
 	npm run dev
@@ -16,7 +26,7 @@ run: ## Run the app on http://localhost:3000
 build: ## Production build
 	npm run build
 
-test: ## Unit tests
+test: ## Unit and integration tests
 	npm test
 
 lint: ## ESLint

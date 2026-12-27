@@ -8,23 +8,33 @@ Minibus taxis carry most of South Africa's public transport passengers, but fare
 
 ## Status
 
-This is the first milestone: the project skeleton.
-
 - Next.js app with every page in isiZulu (`/zu`) and English (`/en`)
-- Theme tokens in one file, with tests for contrast and for matching translations
+- The City of Cape Town's public taxi route layer, cleaned and loaded into MongoDB: 1,466 raw features become 1,087 unique routes between 374 places
+- Route search that works in both directions and forgives common spelling variants
 
-Next: load the City of Cape Town's public taxi route data into MongoDB, then fare reporting, then the full interface.
+Next: fare reports and the logic for a typical fare, then the full interface.
+
+## Data
+
+`make download` fetches the "Taxi Routes" layer from the City of Cape Town's open data service into `data/raw/` (git-ignored). Place names in it are typed by hand, so `src/lib/routes/placeNames.ts` fixes typos (`CROOS ROADS`), joins different spellings of one place, and moves "via" notes into their own field. `make load` prints what it skipped and why.
+
+`tests/fixtures/taxi-routes.sample.geojson` is a small sample of real features used by the tests.
 
 ## Run it locally
 
-You need Node.js 22.
+You need Node.js 22. MongoDB does not need to be installed: `make db` downloads a MongoDB server into `node_modules` and runs it, with its data in `data/mongo/`.
 
 ```bash
-make setup
-make run      # http://localhost:3000
-make check    # type check, lint, tests, formatting
+make setup      # packages, and .env from .env.example
+make db         # in its own terminal, leave it running
+make download
+make load
+make run        # http://localhost:3000
+make check      # type check, lint, tests, formatting
 ```
+
+The database is called `local_community_app`. The integration tests start their own temporary MongoDB.
 
 ## Tech stack
 
-TypeScript, Next.js (App Router), next-intl, Vitest, ESLint and Prettier. MongoDB comes in the next milestone.
+TypeScript, Next.js (App Router), next-intl, MongoDB, zod, Vitest, ESLint and Prettier.
