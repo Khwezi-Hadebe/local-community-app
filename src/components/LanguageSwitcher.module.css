@@ -1,0 +1,25 @@
+.switcher {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-tint);
+  border: 1px solid var(--color-border);
+}
+
+.option {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.option:hover {
+  background: var(--color-surface);
+}
+
+.option[aria-current] {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}

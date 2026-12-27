@@ -1,0 +1,28 @@
+{
+  "Meta": {
+    "title": "Malini? Imali yetekisi, yabiwa ngabagibeli",
+    "description": "Bheka ukuthi abagibeli bakhokha malini etekisini, bese wabelana ngemali oyikhokhile."
+  },
+  "Nav": {
+    "main": "Imenyu enkulu",
+    "home": "Malini? Ikhaya",
+    "language": "Ulimi",
+    "skip": "Yeqela kokuqukethwe"
+  },
+  "Home": {
+    "heading": "Yimalini itekisi?",
+    "intro": "Bheka ukuthi abanye abagibeli bakhokhe malini ngaphambi kokuphuma ekhaya, bese wabelana ngemali oyikhokhile."
+  },
+  "HowItWorks": {
+    "heading": "Isebenza kanjani",
+    "searchTitle": "Thola umzila wakho",
+    "searchText": "Bhala lapho ugibela khona nalapho uya khona.",
+    "compareTitle": "Bona imali evamile",
+    "compareText": "Sikhombisa inani eliphakathi lezimali zakamuva, ukuze inombolo eyodwa engalungile ingakudukisi.",
+    "shareTitle": "Yabelana ngemali oyikhokhile",
+    "shareText": "Kuthatha imizuzwana embalwa. Asidingi gama, nombolo yocingo noma ukubhalisa."
+  },
+  "Footer": {
+    "disclaimer": "Lezi zimali zivela kubagibeli, azivela ezinhlanganweni zamatekisi. Qinisekisa njalo erenki."
+  }
+}

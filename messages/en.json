@@ -1,0 +1,28 @@
+{
+  "Meta": {
+    "title": "Malini? Taxi fares, shared by passengers",
+    "description": "Look up what passengers pay on minibus taxi routes, and share the fare you paid."
+  },
+  "Nav": {
+    "main": "Main menu",
+    "home": "Malini? Home",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "Home": {
+    "heading": "How much is the taxi?",
+    "intro": "Check what other passengers paid before you leave home, then share what you paid."
+  },
+  "HowItWorks": {
+    "heading": "How it works",
+    "searchTitle": "Find your route",
+    "searchText": "Type where you get on and where you are going.",
+    "compareTitle": "See the usual fare",
+    "compareText": "We show the middle value of recent fares, so one wrong number does not mislead you.",
+    "shareTitle": "Share what you paid",
+    "shareText": "It takes a few seconds. No name, phone number or sign-up."
+  },
+  "Footer": {
+    "disclaimer": "Fares come from passengers, not from taxi associations. Always confirm at the rank."
+  }
+}

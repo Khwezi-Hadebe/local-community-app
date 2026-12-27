@@ -1,0 +1,21 @@
+# dependencies and build output
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+
+# data: downloaded by `make download`, and the local MongoDB files
+data/raw/
+data/mongo/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
